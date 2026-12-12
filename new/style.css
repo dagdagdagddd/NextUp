@@ -1,0 +1,272 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #1e1e1e;
+    font-family: Arial, sans-serif;
+    color: #f5f5f5;
+}
+
+.page {
+    width: 1010px;
+    height: 780px;
+    display: flex;
+    overflow: hidden;
+    border: 7px solid #1e1e1e;
+    background: #050C0A;
+}
+
+.sidebar {
+    position: relative;
+    width: 213px;
+    height: 766px;
+    flex: 0 0 213px;
+    background: #080f0d;
+}
+
+.logo {
+    position: absolute;
+    top: 27px;
+    left: 15px;
+    display: block;
+    width: 145px;
+    height: auto;
+}
+
+.navigation {
+    position: absolute;
+    top: 132px;
+    left: 17px;
+    width: 190px;
+}
+
+.navigation-item {
+    height: 101px;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.navigation-item img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex: 0 0 34px;
+    margin-right: 10px;
+}
+
+.main-content {
+    position: relative;
+    width: 783px;
+    height: 766px;
+    flex: 0 0 783px;
+    background: #050c09;
+}
+
+.topbar {
+    position: relative;
+    width: 100%;
+    height: 113px;
+}
+
+.search {
+    position: absolute;
+    left: 111px;
+    top: 26px;
+    width: 451px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px 0 13px;
+    border-radius: 28px;
+    background: #66706c;
+}
+
+.search img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex: 0 0 34px;
+    margin-right: 17px;
+}
+
+.search span {
+    width: 100%;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.header-actions {
+    position: absolute;
+    top: 33px;
+    right: 14px;
+    width: 82px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-actions img {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.hero {
+    position: absolute;
+    top: 113px;
+    left: 0;
+    width: 783px;
+    height: 430px;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    left: 370px;
+    display: block;
+    width: 405px;
+    height: 430px;
+    object-fit: fill;
+}
+
+.hero-text {
+    position: absolute;
+    top: 27px;
+    left: 38px;
+    width: 330px;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    margin: 0;
+    color: #f5f3ef;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hero-text h1 span {
+    color: #19c99b;
+}
+
+.hero-text p {
+    position: absolute;
+    top: 108px;
+    left: 0;
+    width: 290px;
+    margin: 0;
+    color: #f5f3ef;
+    font-family: Georgia, serif;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.calendar-button {
+    position: absolute;
+    top: 290px;
+    left: 0;
+    width: 308px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border-radius: 17px;
+    background: #1cd89b;
+    color: #06120e;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.calendar-button img {
+    display: block;
+    width: 34px;
+    height: 31px;
+    object-fit: contain;
+}
+
+.categories {
+    position: absolute;
+    top: 555px;
+    left: 32px;
+    width: 730px;
+}
+
+.categories h2 {
+    margin: 0 0 32px 6px;
+    color: #f5f3ef;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+}
+
+.category-list {
+    width: 730px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.category-card {
+    width: 94px;
+    height: 95px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #444444;
+    color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    line-height: 23px;
+    white-space: nowrap;
+}
+
+.category-card img {
+    display: block;
+    width: 54px;
+    height: 54px;
+    margin-top: 3px;
+    margin-bottom: 0;
+    object-fit: contain;
+}
+
+.category-card span {
+    display: block;
+    margin-top: -1px;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    opacity: 0.8;
+}
