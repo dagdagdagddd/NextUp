@@ -270,3 +270,122 @@ a {
 a:hover {
     opacity: 0.8;
 }
+
+.profile-button { 
+     padding: 0;
+     border: 0; 
+     background: transparent; 
+     cursor: pointer; 
+}
+
+.auth-overlay { 
+    position: fixed;
+    inset: 0;
+    z-index: 20; 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    padding: 20px; 
+    background: rgba(0, 0, 0, .72); 
+}
+
+.auth-overlay.is-open {
+    display: flex; 
+}
+
+.auth-modal {
+    position: relative;
+    width: min(100%, 410px); 
+    padding: 34px; 
+    border: 1px solid #253b33; 
+    border-radius: 20px; 
+    background: #080f0d; 
+    box-shadow: 0 20px 70px rgba(0,0,0,.45); 
+    color: #f5f5f5; 
+    font-family: Arial, sans-serif; 
+}
+
+.auth-modal h2 { 
+    margin: 0 0 8px;
+    font-family: Georgia, serif; 
+    font-size: 30px; 
+}
+
+.auth-description { 
+    margin: 0 0 24px; 
+    color: #b7c1bc; 
+    line-height: 1.5; 
+}
+
+.auth-close { 
+    position: absolute; 
+    top: 12px; 
+    right: 16px; 
+    border: 0; 
+    background: none; 
+    color: #c8d1cc; 
+    font-size: 30px; 
+    cursor: pointer; 
+}
+
+.auth-modal form { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px;
+}
+
+.auth-modal label { 
+    margin-top: 5px; 
+    font-size: 14px; 
+}
+
+.auth-modal input { 
+    width: 100%; 
+    padding: 13px 14px;
+    border: 1px solid #35443d; 
+    border-radius: 10px; 
+    outline: none; 
+    background: #111b16; 
+    color: white; 
+    font-size: 15px; 
+}
+
+.auth-modal input:focus { 
+    border-color: #1cd89b; 
+}
+
+.auth-submit { 
+    margin-top: 12px; 
+    padding: 14px; 
+    border: 0; 
+    border-radius: 10px; 
+    background: #1cd89b; 
+    color: #06120e; 
+    font-size: 16px; 
+    font-weight: bold; 
+    cursor: pointer; 
+}
+
+.auth-switch-text { 
+    margin: 22px 0 0; 
+    color: #b7c1bc; 
+    text-align: center; 
+    font-size: 14px; 
+}
+
+.auth-switch-text button { 
+    padding: 0; 
+    border: 0; 
+    background: none; 
+    color: #1cd89b;
+    font: inherit; 
+    cursor: pointer;
+}
+
+.auth-message { 
+    min-height: 18px; 
+    margin: 12px 0 0; 
+    color: #1cd89b; 
+    text-align: center; 
+    font-size: 14px; 
+}
