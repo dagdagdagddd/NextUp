@@ -278,29 +278,34 @@ a:hover {
      cursor: pointer; 
 }
 
-.auth-overlay { 
-    position: fixed;
-    inset: 0;
-    z-index: 20; 
-    display: none; 
-    align-items: center; 
-    justify-content: center; 
-    padding: 20px; 
-    background: rgba(0, 0, 0, .72); 
+.profile-button.signed-in {
+    border-radius: 50%;
+    outline: 2px solid #1cd89b;
+    outline-offset: 3px;
 }
 
-.auth-overlay.is-open {
-    display: flex; 
+#authOverlay {
+    width: 410px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #080f0d;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .45);
+    overflow-wrap: anywhere;
+}
+
+#authOverlay::backdrop {
+    background: rgba(0, 0, 0, .72);
 }
 
 .auth-modal {
     position: relative;
-    width: min(100%, 410px); 
-    padding: 34px; 
+    padding: clamp(20px, 5vw, 34px);
     border: 1px solid #253b33; 
     border-radius: 20px; 
     background: #080f0d; 
-    box-shadow: 0 20px 70px rgba(0,0,0,.45); 
     color: #f5f5f5; 
     font-family: Arial, sans-serif; 
 }
@@ -382,10 +387,20 @@ a:hover {
     cursor: pointer;
 }
 
-.auth-message { 
-    min-height: 18px; 
-    margin: 12px 0 0; 
-    color: #1cd89b; 
+.profile-name {
+    margin: 24px 0 4px;
+    color: #1cd89b;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.auth-message:empty {
+    display: none;
+}
+
+.auth-message {
+    margin: 16px 0 0;
+    color: #ffaba2;
     text-align: center; 
     font-size: 14px; 
 }
