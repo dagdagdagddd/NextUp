@@ -46,28 +46,12 @@
                     <a href="#">
                         <img src="images/header-notifications.png" alt="">
                     </a>
-                        <button class="profile-button" id="profileButton" type="button" aria-label="Войти или зарегистрироваться" aria-haspopup="dialog"><img src="images/header-profile.png" alt=""></button>
+                    <button class="profile-button" id="profileButton"
+                            type="button" aria-label="Профиль" aria-haspopup="dialog">
+                        <img src="images/header-profile.png" alt="">
+                    </button>
                 </div>
             </header>
-
-            <div class="auth-overlay" id="authOverlay" aria-hidden="true">
-                <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-                    <button class="auth-close" id="authClose" type="button" aria-label="Закрыть">&times;</button>
-                    <h2 id="authTitle">Вход</h2>
-                    <p class="auth-description">Войдите, чтобы сохранять интересные события</p>
-                    <form id="authForm">
-                        <label for="authEmail">Электронная почта</label>
-                        <input id="authEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
-                        <label for="authPassword">Пароль</label>
-                        <input id="authPassword" name="password" type="password" placeholder="Не менее 6 символов" minlength="6" autocomplete="current-password" required>
-                        <label class="auth-name-label" for="authName" hidden>Имя</label>
-                        <input class="auth-name-input" id="authName" name="name" type="text" placeholder="Ваше имя" autocomplete="name" hidden>
-                        <button class="auth-submit" type="submit">Войти</button>
-                    </form>
-                    <p class="auth-switch-text"><span id="authSwitchPrompt">Нет аккаунта?</span> <button id="authSwitch" type="button">Зарегистрироваться</button></p>
-                    <p class="auth-message" id="authMessage" aria-live="polite"></p>
-                </section>
-            </div>
 
             <section class="hero">
                 <img class="hero-image" src="images/hero-collage.png" alt="">
@@ -113,6 +97,45 @@
             </section>
         </main>
     </div>
+    <dialog id="authOverlay" aria-labelledby="authTitle">
+        <div class="auth-modal">
+            <button class="auth-close" id="authClose" type="button" aria-label="Закрыть">&times;</button>
+
+            <h2 id="authTitle">Вход</h2>
+
+            <div id="profile" hidden>
+                <p class="profile-name" id="profileName"></p>
+                <p class="auth-description" id="profileEmail"></p>
+                <button class="auth-submit" id="logout" type="button">Выйти из аккаунта</button>
+            </div>
+
+            <div id="guest">
+                <p class="auth-description" id="authDescription">Войдите в свой аккаунт NextUp</p>
+                <form id="authForm" method="post" action="auth.php">
+                    <input type="hidden" name="action" id="authAction" value="login">
+
+                    <label id="authNameLabel" for="authName" hidden>Имя</label>
+                    <input id="authName" name="name" type="text" placeholder="Ваше имя"
+                           maxlength="60" autocomplete="name" disabled hidden>
+
+                    <label for="authEmail">Электронная почта</label>
+                    <input id="authEmail" name="email" type="email" placeholder="name@example.com"
+                           maxlength="254" autocomplete="username" required>
+
+                    <label for="authPassword">Пароль</label>
+                    <input id="authPassword" name="password" type="password" placeholder="Не менее 6 символов"
+                           minlength="6" autocomplete="current-password" required>
+                    <button class="auth-submit" type="submit">Войти</button>
+                </form>
+                <p class="auth-switch-text">
+                    <span id="authSwitchPrompt">Нет аккаунта?</span>
+                    <button id="authSwitch" type="button">Зарегистрироваться</button>
+                </p>
+            </div>
+
+            <p class="auth-message" id="authMessage" role="alert"></p>
+        </div>
+    </dialog>
     <script src="script.js"></script>
 </body>
 </html>
