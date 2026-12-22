@@ -123,9 +123,19 @@
                            maxlength="254" autocomplete="username" required>
 
                     <label for="authPassword">Пароль</label>
-                    <input id="authPassword" name="password" type="password" placeholder="Не менее 6 символов"
-                           minlength="6" autocomplete="current-password" required>
-                    <button class="auth-submit" type="submit">Войти</button>
+                    <div class="password-field">
+                        <input id="authPassword" name="password" type="password" placeholder="Не менее 6 символов"
+                               minlength="6" autocomplete="current-password" required>
+                        <button id="togglePassword" type="button" aria-label="Показать пароль" aria-controls="authPassword">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path class="eye-slash" d="M3 3L21 21"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="auth-submit" type="submit">Получить код</button>
                 </form>
                 <p class="auth-switch-text">
                     <span id="authSwitchPrompt">Нет аккаунта?</span>
@@ -133,6 +143,21 @@
                 </p>
             </div>
 
+            <div id="verification" hidden>
+                <p class="auth-description">Мы отправили код на <strong id="codeEmail"></strong></p>
+                <form id="codeForm" method="post" action="auth.php">
+                    <input type="hidden" name="action" value="verify">
+                    <label for="authCode">Введите 6 цифр</label>
+                    <input id="authCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+                           pattern="[0-9]{6}" maxlength="6" placeholder="000000" required aria-describedby="codeTime">
+                    <span id="codeTime"></span>
+                    <button class="auth-submit" type="submit">Подтвердить</button>
+                </form>
+                <div class="auth-switch-text">
+                    <button id="resend" type="button">Отправить код ещё раз</button>
+                    <button id="cancelCode" type="button">Изменить данные</button>
+                </div>
+            </div>
             <p class="auth-message" id="authMessage" role="alert"></p>
         </div>
     </dialog>
