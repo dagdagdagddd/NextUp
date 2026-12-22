@@ -294,6 +294,14 @@ a:hover {
     background: #080f0d;
     box-shadow: 0 20px 70px rgba(0, 0, 0, .45);
     overflow-wrap: anywhere;
+    overflow: hidden;
+}
+
+#authOverlay .auth-modal {
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #35443d #080f0d;
 }
 
 #authOverlay::backdrop {
@@ -403,4 +411,81 @@ a:hover {
     color: #ffaba2;
     text-align: center; 
     font-size: 14px; 
+}
+
+.password-field {
+    position: relative;
+}
+
+#authPassword {
+    padding-right: 48px;
+}
+
+#authPassword::-ms-reveal {
+    display: none;
+}
+
+#togglePassword {
+    position: absolute;
+    inset: 1px 1px 1px auto;
+    width: 44px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #b7c1bc;
+    cursor: pointer;
+}
+
+#togglePassword:hover, #togglePassword:focus-visible, #codeEmail {
+    color: #1cd89b;
+}
+
+#codeEmail {
+    display: block;
+}
+
+#authPassword[type="password"] + button .eye-slash {
+    display: none;
+}
+
+#authOverlay h2 {
+    padding-right: 22px;
+}
+
+#authCode {
+    padding-left: calc(14px + .35em);
+    text-align: center;
+    letter-spacing: .35em;
+    font: bold 26px monospace;
+}
+
+#codeTime {
+    font-size: 14px;
+    color: #b7c1bc;
+    text-align: center;
+}
+
+#verification .auth-switch-text {
+    display: grid;
+    gap: 16px;
+}
+
+#cancelCode, .auth-switch-text button:disabled {
+    color: #b7c1bc;
+}
+
+.auth-modal button:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+.auth-submit:enabled:hover {
+    background: #35e6ae;
+}
+
+.auth-modal button:focus-visible {
+    outline: 2px solid #1cd89b;
+    outline-offset: 3px;
 }
